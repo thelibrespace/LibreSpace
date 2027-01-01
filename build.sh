@@ -6,9 +6,11 @@ mkdir -p librespace/etc
 
 cd external/busybox
 make defconfig
-scripts/config --disable TC
-scripts/config --enable STATIC
+sed -i '/^CONFIG_TC=/d; /^# CONFIG_TC is not set/d' .config
+sed -i 's/^# CONFIG_STATIC is not set/CONFIG_STATIC=y/' .config
+sed -i 's/^# CONFIG_ADDUSER is not set/CONFIG_ADDUSER=y/' .config
 make oldconfig
+cat .config > ../../librespace/etc/busybox_config.conf
 make -j$(nproc)
 make CONFIG_PREFIX="../../librespace" install
 cd ../..
@@ -27,4 +29,5 @@ BUILD_ID=rolling
 HOME_URL="https://github.com/thelibrespace/LibreSpace"
 BUG_REPORT_URL="https://github.com/thelibrespace/LibreSpace/issues"
 EOF
+
 
